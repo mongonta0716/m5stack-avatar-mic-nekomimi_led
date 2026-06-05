@@ -2,6 +2,7 @@
 // Copyright(c) 2025 washishi
 
 #include <Avatar.h>
+#include <Eyes.hpp>
 #include <M5Unified.h>
 
 #include <cinttypes>
@@ -106,6 +107,41 @@ float lipsync_max =
 #endif
 
 using namespace m5avatar;
+
+class HexagramCheek : public Drawable {
+   public:
+    explicit HexagramCheek(uint8_t radius) : radius_(radius) {}
+
+    void draw(M5Canvas* canvas, BoundingRect rect, DrawContext* ctx) override {
+        const uint16_t color =
+            ctx->getColorDepth() == 1
+                ? 1
+                : ctx->getColorPalette()->get(COLOR_PRIMARY);
+        const int16_t cx = rect.getCenterX();
+        const int16_t cy = rect.getCenterY();
+        const int16_t r = radius_;
+        canvas->fillTriangle(cx, cy - r, cx - r, cy + r / 2, cx + r,
+                             cy + r / 2, color);
+        canvas->fillTriangle(cx, cy + r, cx - r, cy - r / 2, cx + r,
+                             cy - r / 2, color);
+    }
+
+   private:
+    uint8_t radius_;
+};
+
+class NekomimiAvatarFace : public Face {
+   public:
+    NekomimiAvatarFace(uint16_t eye_width, uint16_t eye_height,
+                       uint8_t cheek_radius)
+        : Face(new Mouth(50, 90, 4, 60), new BoundingRect(148, 163),
+               new EllipseEye(eye_width, eye_height, false),
+               new BoundingRect(96, 90),
+               new EllipseEye(eye_width, eye_height, true),
+               new BoundingRect(96, 230), new HexagramCheek(cheek_radius),
+               new BoundingRect(153, 65), new HexagramCheek(cheek_radius),
+               new BoundingRect(153, 255)) {}
+};
 
 Avatar avatar;
 ColorPalette* cps[6];
@@ -255,7 +291,7 @@ void setup() {
         case m5::board_t::board_M5AtomS3R:
             first_cps = 4;
             scale = 0.55f;
-            position_top = -60;
+            position_top = -50;
             position_left = -95;
             display_rotation = 0;
             rotation_position = 4;
@@ -427,6 +463,11 @@ void setup() {
 
     // M5.Log.printf("M5.Log Setup Avatar\n");
     M5.Display.setRotation(display_rotation);
+    const bool atom_s3_size =
+        M5.getBoard() == m5::board_t::board_M5AtomS3 ||
+        M5.getBoard() == m5::board_t::board_M5AtomS3R;
+    avatar.setFace(atom_s3_size ? new NekomimiAvatarFace(14, 42, 12)
+                                : new NekomimiAvatarFace(18, 54, 12));
     avatar.setScale(scale);
     avatar.setPosition(position_top, position_left);
     avatar.init(1);  // start drawing
