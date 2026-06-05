@@ -289,7 +289,7 @@ void setup() {
     switch (M5.getBoard()) {
         case m5::board_t::board_M5AtomS3:
         case m5::board_t::board_M5AtomS3R:
-            first_cps = 4;
+            first_cps = 3;
             scale = 0.55f;
             position_top = -50;
             position_left = -95;
