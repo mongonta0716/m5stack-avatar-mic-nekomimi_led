@@ -2,6 +2,9 @@
 // Copyright(c) 2025 washishi
 
 #include <Avatar.h>
+#include <faces/DogFace.h>
+#include "faces/AtomWan1.h"
+#include "faces/AtomWan2.h"
 #include <M5Unified.h>
 
 #include <cinttypes>
@@ -108,8 +111,16 @@ float lipsync_max =
 using namespace m5avatar;
 
 Avatar avatar;
+Face default_face;
+DogFace dog_face;
+AtomWan1 atom_wan1;
+AtomWan2 atom_wan2;
+uint8_t face_index = 0;
 ColorPalette* cps[6];
 uint8_t palette_index = 0;
+float current_scale = 1.0f;
+int8_t current_position_top = 0;
+int8_t current_position_left = 0;
 
 uint32_t last_rotation_msec = 0;
 uint32_t last_lipsync_max_msec = 0;
@@ -429,7 +440,10 @@ void setup() {
     M5.Display.setRotation(display_rotation);
     avatar.setScale(scale);
     avatar.setPosition(position_top, position_left);
-    avatar.init(1);  // start drawing
+    current_scale = scale;
+    current_position_top = position_top;
+    current_position_left = position_left;
+    avatar.init(16);  // 16ビットカラーモードにして赤色などの多色描画を有効にする
     cps[0] = new ColorPalette();
     cps[0]->set(COLOR_PRIMARY, TFT_BLACK);
     cps[0]->set(COLOR_BACKGROUND, TFT_YELLOW);
@@ -505,12 +519,30 @@ void loop() {
             M5.Display.setRotation(display_rotation);
             rotation_flg = true;
         } else if (M5.BtnA.wasClicked()) {
-            M5_LOGI("Push BtnA");
+            M5_LOGI("Push BtnA Single Clicked");
             palette_index++;
             if (palette_index > 5) {
                 palette_index = 0;
             }
             avatar.setColorPalette(*cps[palette_index]);
+        } else if (M5.BtnA.wasDoubleClicked()) {
+            M5_LOGI("Push BtnA Double Clicked");
+            face_index++;
+            if (face_index > 3) {
+                face_index = 0;
+            }
+            if (face_index == 0) {
+                avatar.setFace(&default_face);
+            } else if (face_index == 1) {
+                avatar.setFace(&atom_wan1);
+            } else if (face_index == 2) {
+                avatar.setFace(&atom_wan2);
+            } else if (face_index == 3) {
+                avatar.setFace(&dog_face);
+            }
+            // 顔を切り替えた後にスケールと位置を再設定して維持する
+            avatar.setScale(current_scale);
+            avatar.setPosition(current_position_top, current_position_left);
         }
     }
     if (M5.BtnA.isReleased() && M5.BtnC.isReleased()) {
