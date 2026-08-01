@@ -2,7 +2,7 @@
 # m5stack-avatar-mic-nekomimi_led
 [Nekomimi LED](https://github.com/washishi/nekomimi_led) のサンプルプログラムです  
 音に合わせてAvatarが口パクしたり、傾いたりすると共にNekomimi LEDが音量に応じて光ります  
-またボタンAを押すと画面の色が変わります、長押しすると表示方向が変化します(繰り返し行うと元に戻ります) 
+またボタンAを押すと画面の色が変わります、ダブルクリックすると顔のタイプが変わります、長押しすると表示方向が変化します(繰り返し行うと元に戻ります)
 なおｽﾀｯｸﾁｬﾝに入れてもサーボの制御はしていないためサーボは動きません  
 
 ※本プログラムは Takao Akaki (mongonta0716) さんの [m5stack-avatar-mic](https://github.com/mongonta0716/m5stack-avatar-mic) を改変したものです  
@@ -13,13 +13,13 @@ robo8080さんの [m5stack-avatar-mic-led](https://github.com/robo8080/m5stack-a
 VSCode + PlatformIO  
 
 # 使用ライブラリ等 
-詳細はplatformio.iniを見てください  
+詳細なバージョンはplatformio.iniを見てください  
 ・espressif32  
-・M5Stack-Avatar@0.10.0  
-・M5Unified@0.2.5  
-・FastLED@3.9.16  
-・gob_unifiedButton@0.1.5 (CoreS3,S3SEのみ)  
-・M5Atomic-EchoBase@1.0.1 (AtomS3およびS3RでEchoBase利用時のみ)  
+・M5Stack-Avatar  
+・M5Unified  
+・FastLED  
+・gob_unifiedButton (CoreS3,S3SEのみ)  
+・M5Atomic-EchoBase (AtomS3およびS3RでEchoBase利用時のみ)  
 
 # 対応デバイス
 
