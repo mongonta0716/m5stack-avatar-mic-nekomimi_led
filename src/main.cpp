@@ -1,11 +1,11 @@
 // Copyright(c) 2023 Takao Akaki (Oreginal m5stack-avatar-mic)
-// Copyright(c) 2025 washishi
+// Copyright(c) 2025-2026 washishi
 
+#include <M5Unified.h>
 #include <Avatar.h>
 #include <faces/DogFace.h>
 #include "faces/AtomWan1.h"
 #include "faces/AtomWan2.h"
-#include <M5Unified.h>
 
 #include <cinttypes>
 
@@ -40,18 +40,18 @@ CRGB led_table[NUM_LEDS / 2] = {
 
 void turn_off_led() {
     // Now turn the LED off, then pause
-    for (int i = 0; i < NUM_LEDS; i++) leds[i] = CRGB::Black;
+    for (uint8_t i = 0; i < NUM_LEDS; i++) leds[i] = CRGB::Black;
     FastLED.show();
 }
 
 void fill_led_buff(CRGB color) {
     // Now turn the LED off, then pause
-    for (int i = 0; i < NUM_LEDS; i++) leds[i] = color;
+    for (uint8_t i = 0; i < NUM_LEDS; i++) leds[i] = color;
 }
 
 void clear_led_buff() {
     // Now turn the LED off, then pause
-    for (int i = 0; i < NUM_LEDS; i++) leds[i] = CRGB::Black;
+    for (uint8_t i = 0; i < NUM_LEDS; i++) leds[i] = CRGB::Black;
 }
 
 void level_led(int level1, int level2) {
@@ -70,7 +70,7 @@ void level_led(int level1, int level2) {
     // LED9 LED10 LED11 LED12 LED13 LED14 LED15 LED16 LED17
 
     // 右LED
-    for (int i = 0; i < level1; i++) {
+    for (uint8_t i = 0; i < level1; i++) {
 #ifndef USE_NEKOMIMI
         leds[NUM_LEDS / 2 - 1 - i] = led_table[i];
 #else
@@ -79,7 +79,7 @@ void level_led(int level1, int level2) {
 #endif
     }
     // 左LED
-    for (int i = 0; i < level2; i++) {
+    for (uint8_t i = 0; i < level2; i++) {
         leds[i + NUM_LEDS / 2] = led_table[i];
         leds[8 - i + NUM_LEDS / 2] = led_table[i];
     }
@@ -264,7 +264,7 @@ void setup() {
     switch (M5.getBoard()) {
         case m5::board_t::board_M5AtomS3:
         case m5::board_t::board_M5AtomS3R:
-            first_cps = 3;
+            first_cps = 4;
             scale = 0.55f;
             position_top = -60;
             position_left = -95;
@@ -443,7 +443,8 @@ void setup() {
     current_scale = scale;
     current_position_top = position_top;
     current_position_left = position_left;
-    avatar.init(16);  // 16ビットカラーモードにして赤色などの多色描画を有効にする
+//  avatar.init(16);  // 16ビットカラーモードにして赤色などの多色描画を有効にする
+    avatar.init(8);   // メモリ不足で顔が出ない場合があるため16ビットから8ビットに変更
     cps[0] = new ColorPalette();
     cps[0]->set(COLOR_PRIMARY, TFT_BLACK);
     cps[0]->set(COLOR_BACKGROUND, TFT_YELLOW);
